@@ -12,8 +12,8 @@ import javax.servlet.http.HttpSession;
 public class AdminLoginServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
     
-    private static final String ADMIN_USERNAME = "admin";
-    private static final String ADMIN_PASSWORD = "admin123";
+    private static final String ADMIN_USERNAME = "imeth";
+    private static final String ADMIN_PASSWORD = "imeth@123";
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -37,7 +37,8 @@ public class AdminLoginServlet extends HttpServlet {
         String password = request.getParameter("password");
         
         // Validate admin credentials
-        if (ADMIN_USERNAME.equals(username) && ADMIN_PASSWORD.equals(password)) {
+        if ((username).equals(ADMIN_USERNAME) && password.equals(ADMIN_PASSWORD)) {
+        // if(username != null && password != null ){
             HttpSession session = request.getSession();
             session.setAttribute("adminUser", "admin");
             session.setAttribute("adminLoggedIn", true);

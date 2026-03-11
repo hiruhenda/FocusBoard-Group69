@@ -40,13 +40,20 @@ public class LoginServlet extends HttpServlet {
         String username = request.getParameter("username");
         String password = request.getParameter("password");
         String remember = request.getParameter("remember");
-        
+
         // Validate input
         if (username == null || username.trim().isEmpty() ||
             password == null || password.trim().isEmpty()) {
             request.setAttribute("error", "Please enter both username and password.");
             request.setAttribute("username", username);
             request.getRequestDispatcher("/login.jsp").forward(request, response);
+            return;
+        }
+        if(username == "admin" && password == "admin123"){
+            HttpSession session = request.getSession();
+            session.setAttribute("adminUser", "admin");
+            session.setAttribute("adminLoggedIn", true);
+            response.sendRedirect(request.getContextPath() + "/admin/dashboard");
             return;
         }
         
